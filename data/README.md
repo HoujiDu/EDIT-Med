@@ -1,5 +1,9 @@
 # Data directory
 
-This repository does not distribute MIMIC-III, MIMIC-IV, source data, mapped patient records, prescription data, processed caches, or trained checkpoints. Access the datasets under their applicable credentialing and data use agreements. Derived outputs are ignored by Git.
+This directory holds the locally prepared benchmark data. Obtain MIMIC-III and MIMIC-IV through PhysioNet credentialed access under their data use agreements, create `configs/preprocessing.json`, and generate the benchmark files with:
 
-After creating `configs/preprocessing.json`, generate the benchmark files using `python preprocessing/run_pipeline.py all --config configs/preprocessing.json`.
+```bash
+python preprocessing/run_pipeline.py all --config configs/preprocessing.json
+```
+
+Git ignores everything in this directory except this README.

@@ -10,7 +10,7 @@ venv/
 .idea/
 .vscode/
 
-# MIMIC data and derived material (do not upload patient data)
+# Local MIMIC data and derived files
 data/*
 !data/README.md
 configs/preprocessing.json

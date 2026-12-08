@@ -60,18 +60,18 @@ Python 3.10+ is recommended. Create a clean environment and install dependencies
 python -m pip install -r requirements.txt
 ```
 
-### Quick functionality check (no clinical data required)
+### Quick check with synthetic data
 
 ```bash
 python methods/editmed/editmed_run.py smoke --output outputs/smoke
 python preprocessing/smoke_test.py
 ```
 
-These commands exercise model training/evaluation and preprocessing on **synthetic records only**. They do not reproduce the reported MIMIC results.
+These commands run model training, evaluation, and preprocessing end to end on small synthetic records, which makes them a fast installation check. The paper results are reproduced with the MIMIC data prepared below.
 
 ## Prepare the benchmark data
 
-Acquire MIMIC-III v1.4 and MIMIC-IV v2.2 through their authorized access channels, together with the medication mapping and DDI resources required by the preprocessing pipeline. Raw and processed clinical records are **not included** in this repository and must not be publicly committed.
+Obtain MIMIC-III v1.4 and MIMIC-IV v2.2 through PhysioNet credentialed access, together with the medication mapping and DDI resources used by the preprocessing pipeline. Raw and processed records live in your local `data/` directory, which Git ignores.
 
 1. Copy `configs/preprocessing.example.json` to `configs/preprocessing.json`.
 2. Edit its `paths` entries to point to your local MIMIC datasets and mapping resources. The default output directory is `data/processed` relative to the repository root.
@@ -91,7 +91,7 @@ The pipeline generates:
 
 Each dataset contains the medication records, vocabulary, fixed patient split (`split_manifest.json`), and associated resources. Audits and cross-dataset summaries are saved alongside the processed files. ATC3 and ATC4 share the same patient-level split within each source dataset.
 
-**Protocol.** A patient contributes one supervised example, its final eligible prescription transition; earlier visits are available only as context. The patient-level train/validation/test ratio is 4:1:1, with seed 1203. This is **not ten-fold cross-validation**. Model selection and the decoding calibration use validation data; test evaluation follows the frozen selection. Reported uncertainty uses 10 patient-level bootstrap samples (80% sample fraction, with replacement).
+**Protocol.** A patient contributes one supervised example, its final eligible prescription transition; earlier visits are available only as context. The patient-level train/validation/test ratio is 4:1:1 with a single fixed split (seed 1203). Model selection and the decoding calibration use validation data; test evaluation follows the frozen selection. Reported uncertainty uses 10 patient-level bootstrap samples (80% sample fraction, with replacement).
 
 ## Train and evaluate EDIT-Med
 
@@ -111,14 +111,14 @@ Other supported datasets: `mimiciii_atc4`, `mimiciv22_atc3`, and `mimiciv22_atc4
 
 Default model/training settings are in `methods/editmed/config.json`: embedding/hidden dimension 96, AdamW, learning rate 4e-4, batch size 40, up to 80 epochs, and early stopping patience 8. The model includes candidate-specific retrieval over historical visits and clinical codes, direction-specific Keep/Add scoring, train-only cohort memory, and learned Remove/Add cardinalities.
 
-Outputs are written under `outputs/editmed/` and include training logs, validation-derived calibration, checkpoints, predictions, and evaluation summaries. Actual results depend on the data and execution environment; the repository does **not** contain pretrained weights or saved paper-result artifacts.
+Outputs are written under `outputs/editmed/` and include training logs, validation-derived calibration, checkpoints, predictions, and evaluation summaries, all generated locally from your prepared data.
 
-## Reproducibility and responsible data use
+## Reproducibility and data use
 
-- Use the supplied preprocessing configuration and its generated `split_manifest.json` consistently across runs. Do not mix artifacts from other MIMIC preprocessing pipelines with different medication vocabularies or patient sets.
+- Use the supplied preprocessing configuration and its generated `split_manifest.json` for all runs, so that every method shares the same medication vocabularies and patient sets.
 - The cohort transition memory is built from the training split. Model and decoder selection operate on the validation split.
 - MIMIC access, medication maps and third-party resources are subject to their respective licenses and data use agreements.
-- This code is intended for retrospective machine learning research, **not clinical decision-making**.
+- This code is intended for retrospective machine learning research.
 
 ## Citation
 
@@ -132,5 +132,3 @@ If you use EDIT-Med in your research, please cite:
   year={2027}
 }
 ```
-
-Results may vary slightly across hardware, CUDA, and library versions.

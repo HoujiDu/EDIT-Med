@@ -25,7 +25,7 @@ def decode_calibrated_cardinalities(cache: dict[str, torch.Tensor], calibration:
 
 
 def decode_prescription(cache: dict[str, torch.Tensor], remove_count: torch.Tensor, add_count: torch.Tensor) -> torch.Tensor:
-    """Apply direction-specific top-k reconstruction without DDI intervention."""
+    """Apply direction-specific top-k reconstruction from the model scores."""
     previous = cache.get('effective_prev_med_target', cache['prev_med_target'])
     prediction = torch.zeros_like(previous)
     for row in range(previous.shape[0]):
@@ -110,8 +110,8 @@ def fit_cardinality_calibration(cache: dict[str, torch.Tensor], config: Training
     """Fit validation-only Remove/Add count calibration using Jaccard first.
 
     In addition to affine scale/bias, the decoder may blend the global count
-    head with the sum of local direction probabilities.  Blend=0 exactly
-    recovers the former decoder.  Test labels are never used.
+    head with the sum of local direction probabilities.  Blend=0 recovers
+    the count-head decoder.  Fitting uses validation data only.
     """
     if bool(getattr(config, 'disable_validation_calibration', False)):
         statistics = _ranking_prefix_statistics(cache)

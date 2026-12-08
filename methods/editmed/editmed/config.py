@@ -58,9 +58,8 @@ class TrainingConfig:
     add_relation_weight_initialization: float = 0.12
     keep_cohort_scale_initialization: float = 0.2
     add_cohort_scale_initialization: float = 0.3
-    # Cohort evidence remains the verified useful branch.  These controls do
-    # not add an event network; they only prevent fixed cohort logits from
-    # dominating the neural editor, especially for ATC4 vocabularies.
+    # Warm-up and bounds that keep fixed cohort logits in balance with the
+    # neural editor, especially for ATC4 vocabularies.
     cohort_warmup_epochs: int = 4
     cohort_relation_weight_limit: float = 1.0
     cohort_scale_limit: float = 1.25
@@ -121,9 +120,9 @@ class CardinalityCalibration:
     """Validation-selected calibration for Remove/Add cardinalities.
 
     The blend parameters combine the global cardinality head with the local
-    direction probabilities.  A blend of zero exactly recovers the former
-    decoder, so the expanded validation search never requires test labels and
-    retains the old solution as a candidate.
+    direction probabilities.  A blend of zero recovers the count-head
+    decoder, so the validation search keeps that solution as a candidate and
+    uses validation labels only.
     """
     remove_scale: float = 1.0
     remove_bias: float = 0.0
@@ -155,8 +154,8 @@ class ExperimentDefinition:
 
 def experiment_registry() -> dict[str, ExperimentDefinition]:
     """Supported final-model and objective ablation identifiers."""
-    # Experiment-level overrides are explicit so an older external config.json
-    # cannot silently restore earlier loss/calibration/residual settings.
+    # Experiment-level overrides are explicit, so every experiment runs with the
+    # loss, calibration, and residual settings defined here.
     stable_overrides: dict[str, Any] = {
         'set_overlap_weight': 0.02,
         'tversky_false_positive_weight': 0.4,

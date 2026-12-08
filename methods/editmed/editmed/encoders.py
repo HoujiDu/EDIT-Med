@@ -180,8 +180,9 @@ class AnchorContextEncoder(nn.Module):
     """Encode full longitudinal history plus the last prescription anchor.
 
     Every MR-DTR-aligned patient contributes one final target.  The model sees
-    all diagnosis/procedure/medication visits before that target, current
-    diagnosis/procedure information, and never sees the target medication set.
+    all diagnosis/procedure/medication visits before that target and the
+    current diagnosis/procedure information; the target medication set is the
+    prediction target.
     The last historical prescription remains the Keep/Add decision anchor.
     """
 

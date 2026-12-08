@@ -84,7 +84,7 @@ def export_dataset(
         ddi_matrices["common_head"],
     )
 
-    # Explicit graph semantics; no caller has to infer meaning from a legacy name.
+    # Explicitly named graph variants make the semantics of each file clear.
     save_pickle(output_dir / "ehr_binary_train.pkl", train_binary)
     save_pickle(output_dir / "ehr_weighted_train.pkl", train_counts_official)
     save_pickle(output_dir / "ehr_binary_full.pkl", full_binary)

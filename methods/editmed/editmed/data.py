@@ -84,9 +84,8 @@ def build_edit_examples(
     """Build MR-DTR-aligned prescription-editing examples.
 
     ``final_only`` creates exactly one supervised target per patient, namely
-    the final visit medication set.  Crucially, the input is *not* limited to
-    the last adjacent pair: every visit before the target is retained as the
-    longitudinal history.  The information boundary is therefore
+    the final visit medication set.  The input spans the full history: every
+    visit before the target is retained as longitudinal context.  The information boundary is therefore
 
         D_1:T, P_1:T, M_1:T-1 -> M_T,
 

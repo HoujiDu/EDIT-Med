@@ -86,10 +86,9 @@ class EditCardinalityHead(nn.Module):
 class EditMedModel(nn.Module):
     """Final EDIT-Med: full-history directional editor plus cohort memory.
 
-    Clinical added/removed/persistent code sets are retained only as
-    transition-conditioned relations for the fixed training-only cohort bank.
-    There is no standalone neural event encoder, event gate, event residual,
-    event auxiliary objective, or event router in this architecture.
+    Clinical added/removed/persistent code sets act as transition-conditioned
+    relations for the fixed training-only cohort bank, which supplies a bounded
+    residual to the directional Keep/Add scores.
     """
 
     def __init__(

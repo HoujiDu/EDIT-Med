@@ -49,7 +49,7 @@ def build_ddi_matrices(
     ``iloc[-TOPK:]``.  Despite the historical variable name ``TOPK``, this
     selects the *least frequent* types among the sorted groups.  We preserve
     that observable implementation behavior for ``ddi_A_final.pkl`` and save
-    the dense alternatives separately so their semantics cannot be confused.
+    the dense alternatives under separate, explicit names.
     """
     ddi_frame = pd.read_csv(drug_ddi_path, dtype=str, low_memory=False)
     stitch1 = choose_column(ddi_frame, ["STITCH 1", "stitch 1"])

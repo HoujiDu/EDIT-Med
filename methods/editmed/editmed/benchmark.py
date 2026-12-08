@@ -43,7 +43,7 @@ def mrdtr_processed_filenames(dataset: str) -> dict[str, str]:
 
 
 def load_mrdtr_processed_bundle(processed_dir: str | Path, dataset: str) -> CanonicalBundle:
-    """Load MR-DTR's own records/vocabulary without reprocessing or reindexing.
+    """Load the processed MR-DTR records and vocabulary exactly as stored.
 
     The patient order, visit order, vocabulary order, medication granularity,
     and cumulative timestamps are preserved exactly.  Only the representation

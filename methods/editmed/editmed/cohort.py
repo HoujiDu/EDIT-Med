@@ -111,10 +111,10 @@ def build_cohort_evidence_bank(examples: Sequence[dict[str, Any]], vocabulary_si
 class CohortTransitionEvidence(nn.Module):
     """Inject training-only cohort log-odds as a bounded residual.
 
-    This is not an event neural branch.  Added/removed/persistent code sets are
-    still used only to address fixed training-cohort tables.  Smooth parameter
-    bounds and elementwise residual saturation prevent the table lookup from
-    overwhelming the learned directional logits on larger ATC4 vocabularies.
+    Added/removed/persistent code sets serve as keys into fixed training-cohort
+    tables.  Smooth parameter bounds and elementwise residual saturation keep the
+    table lookup in balance with the learned directional logits on larger ATC4
+    vocabularies.
     """
 
     def __init__(self, bank: dict[str, torch.Tensor], config: TrainingConfig) -> None:

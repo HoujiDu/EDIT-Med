@@ -29,8 +29,8 @@ Important invariants
    graph for MIMIC-III and binary full graph for MIMIC-IV, matching public
    MR-DTR preprocessing.
 5. Every filtering stage, resource semantic, source hash, output hash, and
-   distributional statistic is recorded.  No cross-validation assignment is
-   created in the final protocol.
+   distributional statistic is recorded.  The final protocol uses one fixed
+   patient-level split.
 """
 from __future__ import annotations
 

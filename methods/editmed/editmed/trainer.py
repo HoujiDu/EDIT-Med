@@ -106,7 +106,7 @@ def cohort_evidence_factor_for_epoch(
     config: TrainingConfig,
     variant: ModelVariantConfig,
 ) -> float:
-    """Linearly introduce verified cohort memory without an event branch."""
+    """Linearly introduce cohort memory during warm-up."""
     if not variant.use_cohort_transition_evidence:
         return 0.0
     warmup = max(int(config.cohort_warmup_epochs), 0)
