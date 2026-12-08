@@ -24,7 +24,7 @@ for path in (Path.cwd(), REPOSITORY_ROOT, SCRIPT_DIR):
     if value not in sys.path:
         sys.path.insert(0, value)
 
-import editmed_cohort_core as core
+import editmed as core
 
 
 

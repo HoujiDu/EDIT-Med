@@ -11,17 +11,41 @@ This repository contains the EDIT-Med model implementation, the training and eva
 
 ```text
 methods/editmed/
-  editmed_cohort_core.py     # Model, evidence retrieval, cohort memory, losses, decoding
-  editmed_run.py             # Training, evaluation, synthetic integration smoke test
-  config.json               # Model and training configuration
-runners/run_editmed.py      # Convenience training entry point
-preprocessing/              # MIMIC-III/MIMIC-IV preparation and audits
+  editmed/                   # EDIT-Med package
+    config.py                #   training configuration, model variants, experiment registry
+    data.py                  #   patient records, prescription-transition examples, batching
+    benchmark.py             #   loading the processed benchmark files and the fixed split
+    encoders.py              #   patient-context encoders, medication-specific evidence retrieval
+    cohort.py                #   training-only cohort transition memory
+    model.py                 #   EDIT-Med model: Keep/Add scoring and revision-size heads
+    losses.py                #   directional supervision and revision-level consistency
+    decoding.py              #   revision-size calibration and prescription decoding
+    evaluation.py            #   metrics, DDI diagnostics, bootstrap evaluation, result tables
+    trainer.py               #   training loop and the full train/evaluate pipeline
+    utils.py                 #   I/O, seeding, device, and environment helpers
+  editmed_run.py             # Command-line entry: train, evaluate, synthetic smoke test
+  config.json                # Model and training configuration
+runners/run_editmed.py       # Convenience training entry point
+preprocessing/
+  build_four_datasets.py     # Command-line entry for data preparation
+  mimic_prep/                # MIMIC-III/MIMIC-IV preparation package
+    config.py                #   configuration dataclasses
+    extraction.py            #   admissions, diagnoses, procedures, prescriptions
+    resources.py             #   NDC/RxNorm/ATC mappings and molecular structures
+    cohort.py                #   shared cohort, visit records, patient-level split
+    graphs.py                #   EHR co-occurrence graphs and DDI matrices
+    export.py                #   exporting the four benchmark datasets
+    audit.py                 #   statistics, audits, cross-dataset checks
+    codes.py, io_utils.py    #   code normalization and file helpers
+    cli.py                   #   check / build / audit / crosscheck commands
+  run_pipeline.py            # One-command preparation, audit, and summary
+  smoke_test.py              # Preprocessing test on synthetic records
 configs/
   preprocessing.example.json
 requirements.txt
-data/README.md              # Data availability and handling
+data/README.md               # Data availability and handling
 CITATION.cff
-appendix/                   # Appendix of the paper (PDF)
+appendix/                    # Appendix of the paper (PDF)
 ```
 
 ## Paper appendix
