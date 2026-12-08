@@ -1,0 +1,39 @@
+# Local Python / IDE
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+
+# MIMIC data and derived material (do not upload patient data)
+data/*
+!data/README.md
+configs/preprocessing.json
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.csv
+*.csv.gz
+*.npy
+*.npz
+*.parquet
+*.h5
+*.feather
+
+# Runs, logs, and temporary files
+outputs/
+logs/
+runs/
+workspaces/
+*.log
+*.tmp
+*.zip
+*.tar
+*.tar.gz

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the AAAI-27 EDIT-Med paper."
+title: "EDIT-Med: Prescription Editing Decisions Informed by Individualized Context and Cohort Transition Memory"
+type: software
+authors:
+  - family-names: Du
+    given-names: Houji
+  - family-names: Liu
+    given-names: Qidong
+  - family-names: Chen
+    given-names: Luodi
+  - family-names: Zhu
+    given-names: Yuanshao
+  - family-names: Zhang
+    given-names: Ni
+  - family-names: Li
+    given-names: Chen
+  - family-names: Li
+    given-names: Ye

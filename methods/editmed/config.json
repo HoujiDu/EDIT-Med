@@ -1,0 +1,46 @@
+{
+  "output_root": "../../outputs/editmed",
+  "datasets": {
+    "mimiciii_atc3": {
+      "processed_dir": "../../data/processed/mimiciii_atc3"
+    },
+    "mimiciii_atc4": {
+      "processed_dir": "../../data/processed/mimiciii_atc4"
+    },
+    "mimiciv22_atc3": {
+      "processed_dir": "../../data/processed/mimiciv22_atc3"
+    },
+    "mimiciv22_atc4": {
+      "processed_dir": "../../data/processed/mimiciv22_atc4"
+    }
+  },
+  "training": {
+    "device": "cuda:0",
+    "batch_size": 40,
+    "eval_batch_size": 64,
+    "num_workers": 0,
+    "epochs": 80,
+    "learning_rate": 0.0004,
+    "weight_decay": 0.0001,
+    "early_stopping_patience": 8,
+    "early_stopping_min_improvement": 0.0002,
+    "learning_rate_patience": 3,
+    "learning_rate_decay": 0.5,
+    "gradient_clip_norm": 5.0,
+    "use_mixed_precision": true,
+    "deterministic": false,
+    "embedding_dim": 96,
+    "attention_heads": 4,
+    "encoder_layers": 1,
+    "dropout": 0.15,
+    "transition_policy": "final_only",
+    "bootstrap_repetitions": 10,
+    "bootstrap_sample_fraction": 0.8,
+    "bootstrap_seed": 1203,
+    "bootstrap_with_replacement": true,
+    "save_full_prediction_cache": true,
+    "save_last_checkpoint": true,
+    "save_cohort_bank": true,
+    "cohort_top_pairs_per_relation": 25
+  }
+}
